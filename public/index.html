@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Petros Entertainment - مدیریت رسانه</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: #0d1117;
+      color: #c9d1d9;
+      padding: 20px;
+      direction: rtl;
+    }
+    .container { max-width: 1300px; margin: 0 auto; }
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h1 small { font-size: 0.9rem; color: #8b949e; font-weight: normal; }
+    .header {
+      border-bottom: 1px solid #21262d;
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .status-bar {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 12px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      align-items: center;
+      font-size: 0.85rem;
+    }
+    .status-bar .item { display: flex; align-items: center; gap: 6px; }
+    .status-bar .label { color: #8b949e; }
+    .status-bar .value { color: #f0f6fc; font-weight: bold; }
+    .status-ok { color: #3fb950 !important; }
+    .status-error { color: #f85149 !important; }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid #21262d;
+    }
+    .tab-btn {
+      padding: 10px 20px;
+      background: none;
+      border: none;
+      color: #8b949e;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-family: inherit;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { color: #f0f6fc; }
+    .tab-btn.active { color: #58a6ff; border-bottom-color: #58a6ff; }
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    .card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #21262d;
+      color: #58a6ff;
+    }
+    .form-group { margin-bottom: 14px; }
+    .form-group label { display: block; margin-bottom: 4px; color: #8b949e; font-size: 0.85rem; }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 9px 12px;
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      color: #c9d1d9;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: #58a6ff;
+      box-shadow: 0 0 0 2px rgba(88,166,255,0.3);
+    }
+    .form-group textarea { min-height: 70px; resize: vertical; direction: ltr; text-align: left; }
+    .form-row { display: flex; gap: 14px; flex-wrap: wrap; }
+    .form-row .form-group { flex: 1; min-width: 180px; }
+
+    .btn {
+      padding: 9px 20px;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: background 0.2s;
+    }
+    .btn-primary { background: #238636; color: #fff; }
+    .btn-primary:hover { background: #2ea043; }
+    .btn-primary:disabled { background: #1a5a2a; cursor: not-allowed; opacity: 0.6; }
+    .btn-danger { background: #da3633; color: #fff; padding: 4px 10px; font-size: 0.8rem; }
+    .btn-danger:hover { background: #f85149; }
+    .btn-sm { padding: 5px 12px; font-size: 0.8rem; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid #30363d;
+      color: #c9d1d9;
+    }
+    .btn-outline:hover { border-color: #58a6ff; color: #58a6ff; }
+    .btn-outline.active { border-color: #58a6ff; color: #58a6ff; background: rgba(88,166,255,0.1); }
+
+    .search-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+    }
+    .search-bar input {
+      flex: 1;
+      min-width: 200px;
+      padding: 9px 12px;
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      color: #c9d1d9;
+      font-size: 0.9rem;
+    }
+    .search-bar input:focus { outline: none; border-color: #58a6ff; }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 15px;
+    }
+    .pill {
+      padding: 5px 14px;
+      border-radius: 20px;
+      border: 1px solid #30363d;
+      background: none;
+      color: #8b949e;
+      cursor: pointer;
+      font-size: 0.82rem;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+    .pill:hover { border-color: #58a6ff; color: #f0f6fc; }
+    .pill.active { background: #238636; border-color: #238636; color: #fff; }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .media-card {
+      background: #0d1117;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .media-card:hover { border-color: #30363d; }
+    .media-card .thumb {
+      width: 100%;
+      height: 130px;
+      object-fit: cover;
+      background: #161b22;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #30363d;
+      font-size: 2.5rem;
+    }
+    .media-card .body { padding: 12px; }
+    .media-card .title { font-weight: bold; font-size: 0.95rem; margin-bottom: 4px; }
+    .media-card .sub {
+      font-size: 0.78rem;
+      color: #8b949e;
+      margin-bottom: 8px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+    .badge-type-movie { background: #1f6feb33; color: #58a6ff; }
+    .badge-type-music { background: #23863633; color: #3fb950; }
+    .badge-type-podcast { background: #a371f733; color: #d2a8ff; }
+    .badge-type-series { background: #da363333; color: #f85149; }
+    .badge-quality { background: #21262d; color: #8b949e; }
+    .score-high { color: #3fb950; }
+    .score-mid { color: #d29922; }
+    .score-low { color: #f85149; }
+
+    .media-card .actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .media-card .actions .btn { flex: 1; text-align: center; }
+
+    .result-box {
+      background: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 6px;
+      padding: 14px;
+      margin-top: 10px;
+      min-height: 50px;
+      font-family: 'Consolas', monospace;
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      direction: ltr;
+      text-align: left;
+      max-height: 350px;
+      overflow-y: auto;
+    }
+    .result-box.error { border-color: #f85149; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 25px;
+    }
+    .stat-card {
+      background: #0d1117;
+      border: 1px solid #21262d;
+      border-radius: 8px;
+      padding: 18px;
+      text-align: center;
+    }
+    .stat-card .num { font-size: 1.8rem; font-weight: bold; color: #58a6ff; }
+    .stat-card .label { font-size: 0.8rem; color: #8b949e; margin-top: 4px; }
+
+    .top-list { list-style: none; }
+    .top-list li {
+      padding: 10px 12px;
+      border-bottom: 1px solid #21262d;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .top-list li:last-child { border-bottom: none; }
+    .top-list .views { color: #d29922; font-weight: bold; font-size: 0.85rem; }
+
+    .empty { text-align: center; color: #8b949e; padding: 40px; font-size: 0.9rem; }
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #238636;
+      color: #fff;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      z-index: 1000;
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .toast.show { opacity: 1; }
+    .toast.error { background: #da3633; }
+
+    .footer {
+      text-align: center;
+      color: #484f58;
+      font-size: 0.75rem;
+      padding: 18px 0;
+      border-top: 1px solid #21262d;
+      margin-top: 25px;
+    }
+    .drop-zone {
+      border: 2px dashed #30363d;
+      border-radius: 8px;
+      padding: 30px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-bottom: 14px;
+      background: #0d1117;
+    }
+    .drop-zone:hover, .drop-zone.dragover { border-color: #58a6ff; background: rgba(88,166,255,0.05); }
+    .drop-zone .icon { font-size: 2.5rem; margin-bottom: 8px; }
+    .drop-zone .text { color: #8b949e; font-size: 0.9rem; }
+    .drop-zone .hint { color: #484f58; font-size: 0.78rem; margin-top: 4px; }
+    .drop-zone.file-selected { border-color: #238636; border-style: solid; }
+    .drop-zone.file-selected .text { color: #3fb950; }
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: #21262d;
+      border-radius: 3px;
+      overflow: hidden;
+      margin: 10px 0;
+      display: none;
+    }
+    .progress-bar.active { display: block; }
+    .progress-bar .fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #238636, #2ea043);
+      border-radius: 3px;
+      transition: width 0.3s;
+    }
+    .progress-text { font-size: 0.8rem; color: #8b949e; text-align: center; margin-bottom: 8px; display: none; }
+    .progress-text.active { display: block; }
+    .upload-toggle {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .upload-toggle .btn { flex: 1; }
+
+    .flex-between {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .mt-10 { margin-top: 10px; }
+    .mb-10 { margin-bottom: 10px; }
+    @media (max-width: 600px) {
+      .media-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .form-row .form-group { min-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🎬 Petros Entertainment <small>مدیریت رسانه</small></h1>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span class="badge badge-type-movie">فیلم</span>
+        <span class="badge badge-type-music">موسیقی</span>
+        <span class="badge badge-type-podcast">پادکست</span>
+        <span class="badge badge-type-series">سریال</span>
+      </div>
+    </div>
+
+    <div class="status-bar" id="statusBar">
+      <div class="item"><span class="label">وضعیت:</span><span class="value" id="statusValue">⏳</span></div>
+      <div class="item"><span class="label">مدل:</span><span class="value" id="modelValue">-</span></div>
+      <div class="item"><span class="label">تحلیل:</span><span class="value" id="itemCountValue">0</span></div>
+      <div class="item"><span class="label">رسانه:</span><span class="value" id="mediaCountValue">0</span></div>
+      <div class="item"><span class="label">آپتایم:</span><span class="value" id="uptimeValue">0</span></div>
+      <button class="btn btn-sm btn-outline" onclick="fetchHealth()">🔄</button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tab-library">📚 کتابخانه</button>
+      <button class="tab-btn" data-tab="tab-add">➕ افزودن محتوا</button>
+      <button class="tab-btn" data-tab="tab-analyze">🧪 تحلیل</button>
+      <button class="tab-btn" data-tab="tab-stats">📊 آمار</button>
+    </div>
+
+    <!-- ============ TAB: LIBRARY ============ -->
+    <div id="tab-library" class="tab-content active">
+      <div class="card">
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="جستجوی عنوان، برچسب‌ها..." oninput="debounceSearch()">
+          <button class="btn btn-primary btn-sm" onclick="fetchMedia()">🔍 جستجو</button>
+        </div>
+        <div class="filter-pills" id="filterPills">
+          <button class="pill active" data-filter="">همه</button>
+          <button class="pill" data-filter="movie">فیلم</button>
+          <button class="pill" data-filter="music">موسیقی</button>
+          <button class="pill" data-filter="podcast">پادکست</button>
+          <button class="pill" data-filter="series">سریال</button>
+        </div>
+        <div id="mediaGrid" class="media-grid"></div>
+        <div id="emptyLibrary" class="empty">هیچ رسانه‌ای یافت نشد. از تب «افزودن محتوا» شروع کنید.</div>
+      </div>
+    </div>
+
+    <!-- ============ TAB: ADD MEDIA ============ -->
+    <div id="tab-add" class="tab-content">
+      <div class="card">
+        <h2>➕ افزودن رسانه جدید</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label>نوع محتوا</label>
+            <select id="addType">
+              <option value="movie">فیلم</option>
+              <option value="music">موسیقی</option>
+              <option value="podcast">پادکست</option>
+              <option value="series">سریال</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>کیفیت</label>
+            <select id="addQuality">
+              <option value="720p">720p</option>
+              <option value="1080p">1080p</option>
+              <option value="4K">4K</option>
+              <option value="480p">480p</option>
+              <option value="audio">Audio</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>عنوان (لاتین)</label>
+            <input type="text" id="addTitle" placeholder="Inception">
+          </div>
+          <div class="form-group">
+            <label>عنوان (فارسی)</label>
+            <input type="text" id="addTitleFa" placeholder="تلقین">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>سال</label>
+            <input type="number" id="addYear" placeholder="2010">
+          </div>
+          <div class="form-group">
+            <label>مدت (ثانیه)</label>
+            <input type="number" id="addDuration" placeholder="8880">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>ژانرها (با کاما جدا کنید)</label>
+          <input type="text" id="addGenre" placeholder="Sci-Fi, Action, Thriller">
+        </div>
+
+        <div class="upload-toggle">
+          <button class="btn btn-outline btn-sm active" id="uploadModeBtn" onclick="setUploadMode(true)">☁️ آپلود فایل</button>
+          <button class="btn btn-outline btn-sm" id="urlModeBtn" onclick="setUploadMode(false)">🔗 ورود دستی URL</button>
+        </div>
+
+        <div id="uploadSection">
+          <div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+            <div class="icon">📁</div>
+            <div class="text">فایل رسانه را اینجا بکشید یا کلیک کنید</div>
+            <div class="hint">پسوندهای مجاز: MP4, MKV, MP3, M4A و ...</div>
+            <input type="file" id="fileInput" accept="video/*,audio/*,.mp4,.mkv,.mp3,.m4a" style="display:none" onchange="onFileSelect(event)">
+          </div>
+          <div class="progress-text" id="progressText">0%</div>
+          <div class="progress-bar" id="progressBar"><div class="fill" id="progressFill"></div></div>
+          <div class="form-group">
+            <label>تصویر بند‌انگشتی (اختیاری)</label>
+            <input type="file" id="thumbInput" accept="image/*" onchange="onThumbSelect(event)">
+          </div>
+        </div>
+
+        <div id="urlSection" style="display:none">
+          <div class="form-group">
+            <label>آدرس فایل (File URL)</label>
+            <input type="url" id="addFileUrl" placeholder="https://cdn.example.com/video.mp4">
+          </div>
+          <div class="form-group">
+            <label>آدرس تصویر بند‌انگشتی (Thumbnail URL)</label>
+            <input type="url" id="addThumbnailUrl" placeholder="https://cdn.example.com/thumb.jpg">
+          </div>
+          <div class="form-group">
+            <label>آدرس زیرنویس (اختیاری)</label>
+            <input type="url" id="addSubtitleUrl" placeholder="https://cdn.example.com/sub.vtt">
+          </div>
+        </div>
+        <button class="btn btn-primary" id="addBtn" onclick="addMedia()">🤖 افزودن و تحلیل با AI</button>
+        <div id="addResult" class="result-box mt-10">فرم را پر کنید و دکمه بالا را بزنید.</div>
+      </div>
+    </div>
+
+    <!-- ============ TAB: ANALYZE (legacy) ============ -->
+    <div id="tab-analyze" class="tab-content">
+      <div class="card">
+        <h2>🧪 آزمایش تحلیل محتوا</h2>
+        <div class="form-group">
+          <label>نوع محتوا</label>
+          <select id="analyzeType" onchange="updateAnalyzePlaceholder()">
+            <option value="movie">فیلم</option>
+            <option value="music">موسیقی</option>
+            <option value="podcast">پادکست</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>داده‌های ورودی (JSON)</label>
+          <textarea id="analyzeData"></textarea>
+        </div>
+        <button class="btn btn-primary" id="analyzeBtn" onclick="analyzeLegacy()">🤖 تحلیل با AI</button>
+        <div id="analyzeResult" class="result-box mt-10">منتظر درخواست شما...</div>
+      </div>
+    </div>
+
+    <!-- ============ TAB: STATS ============ -->
+    <div id="tab-stats" class="tab-content">
+      <div class="card">
+        <h2>📊 آمار کتابخانه</h2>
+        <div class="stats-grid" id="statsGrid"></div>
+      </div>
+      <div class="card">
+        <h2>🏆 پربازدیدترین‌ها</h2>
+        <ol class="top-list" id="topList"></ol>
+        <div id="emptyStats" class="empty">هنوز هیچ رسانه‌ای اضافه نشده.</div>
+      </div>
+    </div>
+
+    <div class="footer">Petros Entertainment API v2.0.0 — ساخته شده با ❤️</div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const ANALYZE_PLACEHOLDERS = {
+      movie: JSON.stringify({ title: 'Inception', year: 2010, director: 'Nolan' }, null, 2),
+      music: JSON.stringify({ artist: 'Coldplay', song: 'The Scientist', album: 'A Rush of Blood' }, null, 2),
+      podcast: JSON.stringify({ show: 'Lex Fridman', episode: 'AI and the Future', duration: '2h 30m' }, null, 2),
+    };
+
+    let searchTimer = null;
+    let currentFilter = '';
+    let uploadMode = true;
+    let selectedFile = null;
+    let selectedThumb = null;
+
+    function $(id) { return document.getElementById(id); }
+
+    function showToast(msg, err) {
+      const t = $('toast');
+      t.textContent = msg;
+      t.className = 'toast show' + (err ? ' error' : '');
+      setTimeout(() => t.classList.remove('show'), 3500);
+    }
+
+    // ===== TABS =====
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+        btn.classList.add('active');
+        $(btn.dataset.tab).classList.add('active');
+        if (btn.dataset.tab === 'tab-library') fetchMedia();
+        if (btn.dataset.tab === 'tab-stats') fetchStats();
+      });
+    });
+
+    // ===== HEALTH =====
+    async function fetchHealth() {
+      try {
+        const r = await fetch('/api/health');
+        const d = await r.json();
+        $('statusValue').textContent = '✅ فعال';
+        $('statusValue').className = 'value status-ok';
+        $('modelValue').textContent = d.model || '-';
+        $('itemCountValue').textContent = d.itemCount ?? 0;
+        $('mediaCountValue').textContent = d.mediaCount ?? 0;
+        const u = d.uptime ?? 0;
+        const h = Math.floor(u / 3600), m = Math.floor((u % 3600) / 60), s = u % 60;
+        $('uptimeValue').textContent = (h ? h + 'h ' : '') + (m ? m + 'm ' : '') + s + 's';
+      } catch { $('statusValue').textContent = '❌ خطا'; $('statusValue').className = 'value status-error'; }
+    }
+
+    // ===== MEDIA LIBRARY =====
+    async function fetchMedia() {
+      const q = $('searchInput').value.trim();
+      let url = '/api/media/search';
+      const params = [];
+      if (q) params.push('q=' + encodeURIComponent(q));
+      if (currentFilter) params.push('type=' + encodeURIComponent(currentFilter));
+      if (params.length) url += '?' + params.join('&');
+
+      try {
+        const r = await fetch(url);
+        const items = await r.json();
+        renderMediaGrid(items);
+      } catch { showToast('❌ خطا در دریافت رسانه‌ها', true); }
+    }
+
+    function renderMediaGrid(items) {
+      const grid = $('mediaGrid');
+      const empty = $('emptyLibrary');
+      if (!items.length) { grid.innerHTML = ''; empty.style.display = 'block'; return; }
+      empty.style.display = 'none';
+
+      const typeLabels = { movie: 'فیلم', music: 'موسیقی', podcast: 'پادکست', series: 'سریال' };
+
+      grid.innerHTML = items.map(item => {
+        const score = item.enriched?.quality_score;
+        let sc = '';
+        if (score != null) sc = score >= 7 ? 'score-high' : score >= 4 ? 'score-mid' : 'score-low';
+        const dur = item.duration ? formatDur(item.duration) : '';
+        const thumb = item.thumbnail_url || '';
+        const hasThumb = thumb && (thumb.startsWith('http://') || thumb.startsWith('https://'));
+
+        return `<div class="media-card">
+          <div class="thumb">${hasThumb ? `<img src="${thumb}" alt="" style="width:100%;height:100%;object-fit:cover">` : '🎬'}</div>
+          <div class="body">
+            <div class="title">${item.title_fa || item.title || 'بدون عنوان'}</div>
+            <div class="sub">
+              <span class="badge badge-type-${item.type}">${typeLabels[item.type] || item.type}</span>
+              ${item.quality ? `<span class="badge badge-quality">${item.quality}</span>` : ''}
+              ${dur ? `<span>${dur}</span>` : ''}
+              ${score != null ? `<span class="${sc}" style="font-weight:bold">★${score}</span>` : ''}
+            </div>
+            <div class="actions">
+              ${item.file_url ? `<button class="btn btn-primary btn-sm" onclick="streamMedia('${item.id}')">▶️ پخش</button>` : ''}
+              <button class="btn btn-danger btn-sm" onclick="deleteMedia('${item.id}')">🗑️</button>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function formatDur(s) {
+      const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), sec = s % 60;
+      return (h ? h + 'h ' : '') + (m ? m + 'm ' : '') + (sec || (!h && !m) ? sec + 's' : '');
+    }
+
+    function debounceSearch() {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(fetchMedia, 400);
+    }
+
+    document.querySelectorAll('#filterPills .pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        document.querySelectorAll('#filterPills .pill').forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        currentFilter = pill.dataset.filter;
+        fetchMedia();
+      });
+    });
+
+    async function streamMedia(id) {
+      try {
+        const r = await fetch('/api/media/' + id + '/stream', { method: 'GET', redirect: 'follow' });
+        if (r.redirected) { window.open(r.url, '_blank'); showToast('✅ در حال پخش...'); }
+        else showToast('❌ فایلی برای پخش وجود ندارد', true);
+      } catch { showToast('❌ خطا در پخش', true); }
+    }
+
+    async function deleteMedia(id) {
+      if (!confirm('آیا از حذف این رسانه اطمینان دارید؟')) return;
+      try {
+        const r = await fetch('/api/media/' + id, { method: 'DELETE' });
+        if (r.ok) { showToast('✅ رسانه حذف شد'); fetchMedia(); fetchHealth(); fetchStats(); }
+        else showToast('❌ خطا در حذف', true);
+      } catch { showToast('❌ خطا در ارتباط با سرور', true); }
+    }
+
+    // ===== UPLOAD MODE TOGGLE =====
+    function setUploadMode(mode) {
+      uploadMode = mode;
+      $('uploadModeBtn').className = 'btn btn-outline btn-sm' + (mode ? ' active' : '');
+      $('urlModeBtn').className = 'btn btn-outline btn-sm' + (!mode ? ' active' : '');
+      $('uploadSection').style.display = mode ? 'block' : 'none';
+      $('urlSection').style.display = mode ? 'none' : 'block';
+    }
+
+    function onFileSelect(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      selectedFile = file;
+      const dz = $('dropZone');
+      dz.classList.add('file-selected');
+      dz.querySelector('.text').textContent = '📄 ' + file.name + ' (' + formatFileSize(file.size) + ')';
+    }
+
+    function onThumbSelect(e) {
+      selectedThumb = e.target.files[0];
+    }
+
+    function formatFileSize(bytes) {
+      if (bytes < 1024) return bytes + ' B';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+      return (bytes / (1024 * 1024)).toFixed(1) + ' MB';
+    }
+
+    // ===== ADD MEDIA =====
+    async function addMedia() {
+      const type = $('addType').value;
+      const title = $('addTitle').value.trim();
+      const title_fa = $('addTitleFa').value.trim();
+
+      if (!title) { showToast('❌ عنوان الزامی است', true); return; }
+
+      if (uploadMode && selectedFile) {
+        await uploadFileToServer(type, title, title_fa);
+      } else {
+        await addMediaByUrl(type, title, title_fa);
+      }
+    }
+
+    async function uploadFileToServer(type, title, title_fa) {
+      const btn = $('addBtn');
+      btn.disabled = true;
+      btn.textContent = '☁️ در حال آپلود...';
+      $('addResult').textContent = '⏳ در حال آپلود و تحلیل...';
+      $('addResult').className = 'result-box';
+      $('progressBar').classList.add('active');
+      $('progressText').classList.add('active');
+
+      const formData = new FormData();
+      formData.append('file', selectedFile);
+      formData.append('type', type);
+      formData.append('title', title);
+      formData.append('title_fa', title_fa);
+      if (selectedThumb) formData.append('thumbnail', selectedThumb);
+
+      const xhr = new XMLHttpRequest();
+
+      xhr.upload.onprogress = (e) => {
+        if (e.lengthComputable) {
+          const pct = Math.round((e.loaded / e.total) * 100);
+          $('progressFill').style.width = pct + '%';
+          $('progressText').textContent = pct + '% - ' + formatFileSize(e.loaded) + ' / ' + formatFileSize(e.total);
+        }
+      };
+
+      xhr.onload = () => {
+        try {
+          const result = JSON.parse(xhr.responseText);
+          if (xhr.status >= 200 && xhr.status < 300) {
+            $('addResult').textContent = JSON.stringify(result, null, 2);
+            $('addResult').className = 'result-box';
+            showToast('✅ رسانه با موفقیت آپلود و تحلیل شد');
+            clearForm();
+            fetchHealth();
+            fetchMedia();
+            fetchStats();
+          } else {
+            $('addResult').textContent = JSON.stringify(result, null, 2);
+            $('addResult').className = 'result-box error';
+            showToast('❌ ' + (result.fa || 'خطا در آپلود'), true);
+          }
+        } catch { showToast('❌ خطا در پردازش پاسخ', true); }
+        btn.disabled = false;
+        btn.textContent = '🤖 افزودن و تحلیل با AI';
+        $('progressBar').classList.remove('active');
+        $('progressText').classList.remove('active');
+      };
+
+      xhr.onerror = () => {
+        $('addResult').textContent = '❌ خطا در ارتباط با سرور';
+        $('addResult').className = 'result-box error';
+        showToast('❌ خطا در آپلود', true);
+        btn.disabled = false;
+        btn.textContent = '🤖 افزودن و تحلیل با AI';
+        $('progressBar').classList.remove('active');
+        $('progressText').classList.remove('active');
+      };
+
+      xhr.open('POST', '/api/media/upload', true);
+      xhr.send(formData);
+    }
+
+    async function addMediaByUrl(type, title, title_fa) {
+      const year = parseInt($('addYear').value) || null;
+      const duration = parseInt($('addDuration').value) || 0;
+      const quality = $('addQuality').value;
+      const file_url = $('addFileUrl').value.trim();
+      const thumbnail_url = $('addThumbnailUrl').value.trim();
+      const genreStr = $('addGenre').value.trim();
+      const subUrl = $('addSubtitleUrl').value.trim();
+      const genre = genreStr ? genreStr.split(',').map(g => g.trim()).filter(Boolean) : [];
+      const subtitles = subUrl ? [{ lang: 'fa', url: subUrl }] : [];
+
+      const body = { type, title, title_fa, year, genre, file_url, thumbnail_url, duration, quality, subtitles, metadata: {} };
+
+      const btn = $('addBtn');
+      btn.disabled = true;
+      btn.textContent = '⏳ در حال تحلیل با AI...';
+      $('addResult').textContent = '⏳ در حال ارسال درخواست...';
+      $('addResult').className = 'result-box';
+
+      try {
+        const r = await fetch('/api/media/add', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        const result = await r.json();
+        if (r.ok) {
+          $('addResult').textContent = JSON.stringify(result, null, 2);
+          $('addResult').className = 'result-box';
+          showToast('✅ رسانه با موفقیت افزوده شد');
+          clearForm();
+          fetchHealth();
+          fetchMedia();
+          fetchStats();
+        } else {
+          $('addResult').textContent = JSON.stringify(result, null, 2);
+          $('addResult').className = 'result-box error';
+          showToast('❌ ' + (result.fa || 'خطا'), true);
+        }
+      } catch (e) {
+        $('addResult').textContent = '❌ خطا: ' + e.message;
+        $('addResult').className = 'result-box error';
+        showToast('❌ خطا در ارتباط با سرور', true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🤖 افزودن و تحلیل با AI';
+      }
+    }
+
+    function clearForm() {
+      $('addTitle').value = '';
+      $('addTitleFa').value = '';
+      $('addYear').value = '';
+      $('addDuration').value = '';
+      $('addGenre').value = '';
+      $('addFileUrl').value = '';
+      $('addThumbnailUrl').value = '';
+      $('addSubtitleUrl').value = '';
+      selectedFile = null;
+      selectedThumb = null;
+      const dz = $('dropZone');
+      dz.classList.remove('file-selected');
+      dz.querySelector('.text').textContent = 'فایل رسانه را اینجا بکشید یا کلیک کنید';
+      $('fileInput').value = '';
+      $('thumbInput').value = '';
+      $('progressFill').style.width = '0%';
+      $('progressText').textContent = '0%';
+    }
+
+    // ===== LEGACY ANALYZE =====
+    function updateAnalyzePlaceholder() {
+      $('analyzeData').value = ANALYZE_PLACEHOLDERS[$('analyzeType').value];
+    }
+
+    async function analyzeLegacy() {
+      const type = $('analyzeType').value;
+      let data;
+      try { data = JSON.parse($('analyzeData').value); }
+      catch { $('analyzeResult').textContent = '❌ JSON نامعتبر'; $('analyzeResult').className = 'result-box error'; return; }
+
+      const btn = $('analyzeBtn');
+      btn.disabled = true;
+      btn.textContent = '⏳ ...';
+      $('analyzeResult').textContent = '⏳ در حال تحلیل...';
+      $('analyzeResult').className = 'result-box';
+
+      try {
+        const r = await fetch('/api/analyze', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ type, data }),
+        });
+        const result = await r.json();
+        $('analyzeResult').textContent = JSON.stringify(result, null, 2);
+        $('analyzeResult').className = 'result-box' + (r.ok ? '' : ' error');
+        if (r.ok) { showToast('✅ تحلیل انجام شد'); fetchHealth(); }
+        else showToast('❌ ' + (result.fa || 'خطا'), true);
+      } catch (e) {
+        $('analyzeResult').textContent = '❌ ' + e.message;
+        $('analyzeResult').className = 'result-box error';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🤖 تحلیل با AI';
+      }
+    }
+
+    // ===== STATS =====
+    async function fetchStats() {
+      try {
+        const r = await fetch('/api/media/stats');
+        const s = await r.json();
+        const grid = $('statsGrid');
+        const topList = $('topList');
+        const emptyStats = $('emptyStats');
+
+        const typeLabels = { movie: 'فیلم', music: 'موسیقی', podcast: 'پادکست', series: 'سریال' };
+        const typeEmojis = { movie: '🎬', music: '🎵', podcast: '🎙️', series: '📺' };
+
+        if (s.totalItems === 0) {
+          grid.innerHTML = '';
+          topList.innerHTML = '';
+          emptyStats.style.display = 'block';
+          return;
+        }
+        emptyStats.style.display = 'none';
+
+        let cards = `<div class="stat-card"><div class="num">${s.totalItems}</div><div class="label">📦 کل رسانه‌ها</div></div>`;
+        cards += `<div class="stat-card"><div class="num">${s.totalDurationFormatted || '0'}</div><div class="label">⏱️ مجموع مدت</div></div>`;
+        for (const [t, count] of Object.entries(s.typeCount || {})) {
+          cards += `<div class="stat-card"><div class="num">${count}</div><div class="label">${typeEmojis[t] || '📄'} ${typeLabels[t] || t}</div></div>`;
+        }
+        grid.innerHTML = cards;
+
+        if (s.mostViewed && s.mostViewed.length) {
+          topList.innerHTML = s.mostViewed.map((item, i) =>
+            `<li><span>${i + 1}. ${item.title_fa || item.title || 'بدون عنوان'}</span><span class="views">👁️ ${item.views || 0}</span></li>`
+          ).join('');
+        } else {
+          topList.innerHTML = '<div class="empty">هنوز بازدیدی ثبت نشده.</div>';
+        }
+      } catch { showToast('❌ خطا در دریافت آمار', true); }
+    }
+
+    // ===== DRAG & DROP =====
+    const dz = $('dropZone');
+    dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('dragover'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+    dz.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dz.classList.remove('dragover');
+      const file = e.dataTransfer.files[0];
+      if (file) {
+        $('fileInput').files = e.dataTransfer.files;
+        onFileSelect({ target: { files: [file] } });
+      }
+    });
+
+    // ===== INIT =====
+    updateAnalyzePlaceholder();
+    fetchHealth();
+    fetchMedia();
+    setInterval(fetchHealth, 15000);
+  </script>
+</body>
+</html>
